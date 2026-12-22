@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#152d40"><title>荣乌高速 · 车路协同驾驶视图</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/src/hmi/view.css"><link rel="stylesheet" href="/src/hmi/twin.css"><link rel="stylesheet" href="/src/hmi/instruments.css"><link rel="stylesheet" href="/src/hmi/drive-experience.css"></head>
+<body><main id="cockpit" data-theme="day">
+<canvas id="world" tabindex="0" aria-label="荣乌高速三维随车视图，按空格推进步骤或切换到下一场演示"></canvas>
+<div id="sceneVeil" aria-hidden="true"></div><header class="topbar"><div class="identity"><span class="shield"><small>国家高速</small>G18</span><div><h1>荣乌高速</h1><small id="sectionName">张六庄 → 马庄</small></div></div><div class="tools">
+<div id="environment">
+  <button id="environmentToggle" type="button" aria-controls="environmentPanel" aria-expanded="false" disabled>
+    <span class="environment-icon" aria-hidden="true"></span><span class="environment-summary"></span>
+    <svg class="environment-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+  </button>
+  <section id="environmentPanel" aria-label="环境设置" hidden></section>
+</div>
+<button id="cameraToggle" type="button" aria-controls="cameraPanel" aria-expanded="false">视角</button><button id="settings" aria-label="演示设置" title="演示设置">⚙</button></div></header>
+<section class="speed card" aria-label="本车车速">
+<div class="speed-meter" id="speedMeter"><svg viewBox="0 0 160 108" aria-hidden="true"><path class="tick" d="M18 90a63 63 0 1 1 124 0" pathLength="100"/><path class="rail" d="M8 91a73 73 0 1 1 144 0" pathLength="100"/><path class="fill" d="M8 91a73 73 0 1 1 144 0" pathLength="100"/></svg><div class="reading"><strong id="speed">—</strong><span>km/h</span></div></div><div class="assist"><i></i><span id="assist">—</span></div>
+<aside class="telemetry" id="telemetry" aria-label="本车状态" hidden>
+<header><strong>本车状态</strong></header>
+<dl>
+<div class="signal" data-vehicle-field="throttlePct"><dt>油门</dt><span class="pedal" aria-hidden="true"><i></i></span><dd>—</dd></div>
+<div class="signal" data-vehicle-field="brakeOn"><dt>制动</dt><dd class="brake-state" id="brakeReadout" data-state="unknown">—</dd></div>
+<div class="signal" data-vehicle-field="gear"><dt>挡位</dt><span></span><dd class="gear-select" id="gearReadout"><span data-gear="P">P</span><span data-gear="R">R</span><span data-gear="N">N</span><span data-gear="D">D</span><span id="gearExtra" hidden></span></dd></div>
+</dl></aside>
+</section>
+<section id="alert" role="status" aria-label="道路告警" aria-atomic="false" hidden></section>
+<section class="camera-panel" id="cameraPanel" aria-label="随车镜头" hidden>
+<header><label for="pitch">俯视角</label><output id="pitchValue" for="pitch">12°</output></header>
+<input id="pitch" type="range" min="7" max="29" step="1" value="12">
+<div class="presets" role="group" aria-label="镜头预设"><button data-pitch="8" type="button">低机位</button><button data-pitch="12" type="button">跟车</button><button data-pitch="26" type="button">俯视</button></div>
+</section>
+<div id="load" role="status">正在载入道路与地景…</div>
+<div id="vehicleOffline" role="status" hidden>车辆离线</div>
+<div class="lower-left-hud">
+<section class="lane-panel card" id="lanePanel" aria-label="车道通行状态" hidden><div class="panel-heading"><strong>车道通行</strong><span id="laneStatus"></span></div><div id="lanes"></div></section>
+</div>
+<section class="overview card" aria-label="道路概览"><div class="panel-heading"><strong>道路概览</strong><span class="map-tools"><span id="mapHorizon" hidden></span><span id="mapDirection">东行</span></span></div><canvas id="map" tabindex="0" role="img" width="510" height="250" aria-label="张六庄至马庄路段和本车位置"></canvas><div id="mapEvent" class="map-event" hidden><span id="mapEventName"></span><b id="mapEventRange"></b></div></section>
+<nav class="replay" id="replayDock" data-mode="idle" aria-label="演示回放">
+<span id="currentScene">常态巡航</span>
+<div class="sequence-heading" id="sequenceHeading" hidden><b id="sequenceCount"></b><div><strong id="sequenceTitle"></strong><small id="sequenceStep"></small></div></div>
+<button id="play" aria-pressed="false">▷ 播放</button><button id="advance" disabled>下一步 →</button>
+<button id="sequence" class="sequence-launch" type="button" disabled>顺序演示</button>
+<div class="sequence-progress" aria-hidden="true"></div></nav>
+<dialog id="panel" aria-labelledby="settingsTitle"><form method="dialog"><h2 id="settingsTitle">演示设置</h2><button aria-label="关闭设置">×</button></form>
+<label for="direction">行驶方向</label><select id="direction"><option value="east">东行 · 张六庄 → 马庄</option><option value="west">西行 · 马庄 → 张六庄</option></select>
+<label for="scene">回放场景</label><select id="scene"></select><label for="step">场景步骤</label><select id="step"></select>
+<label for="renderQuality">渲染画质</label><select id="renderQuality" aria-label="渲染画质" title="渲染画质" disabled><option value="auto">自动</option><option value="high" selected>高清</option><option value="ultra">极高</option><option value="lite">流畅</option></select><label for="renderFpsLimit">帧率上限</label><select id="renderFpsLimit" aria-label="帧率上限" title="帧率上限，实际帧率取决于设备和浏览器" disabled><option value="30">30 FPS</option><option value="60" selected>60 FPS</option><option value="120">120 FPS</option></select><div class="render-fps-row"><span>实际帧率</span><span id="renderFps" class="render-fps" aria-label="三维渲染帧率" title="三维实际渲染帧率；静止时按需绘制">— FPS</span></div>
+<label for="quality">数据状态</label><select id="quality"><option value="good">数据正常</option><option value="lane">车道未匹配</option><option value="speed">车速缺失</option><option value="position">定位不可靠</option><option value="map">车道地图缺失</option><option value="strategy">策略授权过期</option></select>
+<div class="sun-clock" id="sunClock"><label for="clockRange">北京时间 · 日夜</label><output data-clock-output for="clockRange">12:00</output><input id="clockRange" data-clock-range aria-label="全天时间轴，北京时间" type="range" min="0" max="1439" step="1" value="720" disabled><button type="button" data-clock-play aria-label="播放或暂停 24 小时日夜演示" aria-pressed="false" disabled>播放全天</button></div><label class="check"><input type="checkbox" id="voice" checked>语音提示</label>
+<fieldset><legend>孪生画面显示</legend>
+<label><input type="checkbox" data-display="telemetry" checked>车辆状态</label>
+<label><input type="checkbox" data-display="throttlePct" checked>油门</label>
+<label><input type="checkbox" data-display="brakeOn" checked>制动</label>
+<label><input type="checkbox" data-display="gear" checked>挡位</label>
+<label><input type="checkbox" data-display="pavementSigns" checked>路面开闭标记</label>
+<label><input type="checkbox" data-display="overview" checked>道路概览</label>
+</fieldset>
+<div class="settings-footer"><a id="driveLink" href="/drive.html">沿线斜俯视 ↗</a><button id="done">返回驾驶视图</button></div></dialog>
+</main><script type="module" src="/src/hmi/start.js"></script></body></html>
+

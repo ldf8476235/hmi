@@ -1,0 +1,31 @@
+Sky panorama: Kloofendal 48d Partly Cloudy (Pure Sky), Poly Haven, CC0.
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+
+Road surface: Aerial Asphalt 01, Poly Haven, CC0.
+https://polyhaven.com/a/aerial_asphalt_01
+
+Foliage: BabylonJS Assets, textures/tree.png.
+https://github.com/BabylonJS/Assets/blob/master/textures/tree.png
+
+Field furrows, green ground cover and crop stubble: Poly Haven, CC0.
+https://polyhaven.com/a/farm_furrows
+https://polyhaven.com/a/leafy_grass
+https://polyhaven.com/a/withered_grass
+
+Zhangliuzhuang–Mazhuang landscape:
+Ground: modified Copernicus Sentinel-2 Level-2A data (2024-09-23), 10 m true colour.
+STAC scene S2B_MSIL2A_20240923T030519_R075_T50SMJ_20240923T063436
+https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a
+Extent (WGS84 west, south, east, north): 116.095,39.134,116.287,39.208.
+Road class, bridge flags, village points and waterways: © OpenStreetMap contributors, ODbL.
+https://www.openstreetmap.org/copyright
+Buildings, tree height, deck elevation and roof styles are representative visual geometry.
+Gaode's 3D view served as visual reference. Its map tiles are not redistributed.
+
+Village detail surfaces: modified Poly Haven CC0 photographs.
+https://polyhaven.com/a/grey_roof_tiles
+https://polyhaven.com/a/plaster_brick_01
+https://polyhaven.com/a/sandy_gravel
+Doors, windows, eaves and courtyard details are representative reconstructions.
+
+Roadside bare soil: Farm Soil, Poly Haven (CC0). https://polyhaven.com/a/farm_soil

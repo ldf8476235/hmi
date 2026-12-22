@@ -1,0 +1,1 @@
+export const LIVE_EVENT_PASSED_BUFFER_M=10;

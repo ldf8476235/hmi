@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+
+# Local outputs and vehicle captures
+/.playwright-cli/
+/recordings/
+/release-hmi-*/
+/hmi-web/
+/offline/
+/*.tar.gz
+/.env*
