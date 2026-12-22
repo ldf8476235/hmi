@@ -1,0 +1,21 @@
+
+.telemetry .brake-state{
+  grid-column:2/4;justify-self:end;display:inline-flex;align-items:center;gap:.38em;
+  min-width:3.7em;justify-content:center;padding:.28em .46em;border-radius:4px;
+  background:#a0c4d71c;color:#c4d6e1;font:650 .92em/1.1 system-ui,sans-serif;
+}
+.brake-state::before{content:"";width:.43em;height:.43em;border:1px solid currentColor;border-radius:50%}
+.brake-state[data-state=on]{background:#f4828732;color:#ffbdc0}
+.brake-state[data-state=on]::before{background:currentColor;box-shadow:0 0 5px #ffa5ae80}
+.brake-state[data-state=unknown]::before{display:none}
+.telemetry .gear-select{grid-column:2/4;display:flex;align-items:center;justify-content:flex-end;gap:2px;white-space:nowrap}
+.gear-select>span{
+  display:grid;place-items:center;min-width:1.28em;height:1.35em;border-radius:3px;
+  color:#afc2d0;background:#6ca5bf10;font-weight:650;font-size:.92em;
+}
+.gear-select>span.engaged,.gear-select #gearExtra{color:#baf3f4;background:#44798758}
+.map-tools{display:flex;gap:.65em;align-items:center;white-space:nowrap}
+.map-tools #mapHorizon{color:#9ee4ec;background:#89cad829;border-radius:4px;padding:2px 4px;font-variant-numeric:tabular-nums}
+#map.selectable{cursor:pointer}
+
+[data-vehicle-field=gear]>span{display:none}

@@ -1,0 +1,105 @@
+
+#cockpit{
+  --ink:#f3f8fb;--muted:#b7c9d6;--accent:#8ee8ee;--edge:#b6dce044;--sub:#203848;
+  --card:#132632e8;--key:#a8eefa;--well:#0a1822;--soft:#a9d9dc21;color-scheme:dark;
+}
+#cockpit[data-theme=dusk],#cockpit[data-theme=night]{--ink:#f5f8fb;--muted:#b7c9d6;--edge:#92b6cd4d;--card:#101c29ef;--sub:#203244;--accent:#8eddfa;--key:#9bdfff}
+#cockpit::after{
+  position:absolute;content:"";inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,#06151d45,transparent 36%,transparent 67%,#06151d24);
+}
+#world{position:absolute;inset:0;z-index:-2}
+.topbar{gap:1em}
+.identity{text-shadow:0 2px 8px #0b182aca}
+.tools .demo{background:#142b38dd;border:1px solid var(--edge);border-radius:999px;color:var(--ink);padding:5px 10px;white-space:nowrap}
+.tools button,.tools select{border-radius:999px;box-shadow:0 5px 16px #14202a40}
+.tools #cameraToggle{font-size:14px;width:auto;padding:0 13px}
+.camera-panel{
+  position:absolute;z-index:3;top:74px;right:clamp(14px,2.4cqw,46px);width:min(290px,94vw);padding:15px;
+  color:var(--ink);background:var(--card);border:1px solid var(--edge);border-radius:16px;box-shadow:0 12px 26px #07141c54;
+}
+.camera-panel header{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.camera-panel output{color:var(--accent);font:700 15px Bahnschrift,"Segoe UI",sans-serif}
+.camera-panel input{width:100%;margin:14px 0 8px;accent-color:var(--accent)}
+.camera-panel .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.camera-panel .presets button{min-height:34px;padding:0 4px;font-size:12px}
+.camera-panel button[aria-pressed=true]{color:var(--accent);background:var(--sub);border-color:var(--accent)}
+.card,#alert,.replay{border:1px solid var(--edge);box-shadow:0 9px 27px #07162269,inset 0 1px #e2f4fb22;border-radius:17px}
+.speed{
+  width:clamp(125px,13cqw,216px);min-width:0;padding:8px 13px 12px;
+  background:linear-gradient(160deg,#233f4eea,#0b1c2af0);backdrop-filter:blur(10px)
+}
+.speed-meter{display:grid;position:relative;aspect-ratio:1.45;align-content:end;text-align:center;padding-bottom:9%;isolation:isolate}
+.speed-meter svg{position:absolute;width:100%;height:100%;inset:0;z-index:-1;overflow:visible}
+.speed-meter path{fill:none;stroke-linecap:round}
+.speed-meter .rail{stroke:#91c7d149;stroke-width:3}
+.speed-meter .tick{stroke:#bbecf37c;stroke-width:1.1;stroke-dasharray:.75 5.8}
+.speed-meter .fill{stroke:var(--accent);stroke-width:3.5;stroke-dasharray:var(--speed-fill,0) 100;filter:drop-shadow(0 1px 4px #8be1e47d)}
+.speed .reading{justify-content:center;gap:5px}
+.speed .reading strong{font:700 clamp(35px,4.0cqw,67px)/1 Bahnschrift,"Segoe UI",sans-serif;color:#f6fdff;text-shadow:0 1px #7fa0b7,0 3px #193748,0 6px 12px #071722;letter-spacing:-.048em}
+.speed .reading span{font-size:clamp(8px,.82cqw,13px)}
+.speed .assist{justify-content:center;border:0;margin-top:0;padding:0;font-size:clamp(9px,.81cqw,13px);white-space:nowrap}
+.speed .assist i{box-shadow:0 0 7px #84f4e480}
+#alert{
+  top:calc(clamp(56px,8cqh,77px) + 2.6cqh);max-width:min(525px,53%);
+  min-width:0;padding:10px 17px;gap:11px;border-top:1px solid var(--edge);border-radius:15px;
+  background:linear-gradient(120deg,#263747ee,#132431f5);
+  --signal:#ffd09a;box-shadow:0 9px 24px #06162260,inset 2px 0 var(--signal);
+}
+#alert[data-tone=danger]{--signal:#ffa6aa}#alert[data-tone=open]{--signal:#8decc7}#alert[data-tone=water]{--signal:#91d8fb}
+#alert .alert-icon{border:0;color:var(--signal);background:color-mix(in srgb,var(--signal),transparent 84%);flex:none;font-size:16px}
+#alert strong{font-size:clamp(12px,1.4cqw,22px)}
+
+
+.lane-panel{background:linear-gradient(150deg,#263e4be8,#101e2df2);bottom:3.0cqh}
+#lanes{
+  gap:0;overflow:hidden;background:linear-gradient(#a8cedb24,#4c7c8a0d 94%);border-radius:9px;
+  border:1px solid #c6f4fa1f;
+}
+.lane{border:0;border-radius:0;border-right:1px dashed #bce2ea37;min-width:clamp(43px,5cqw,75px);padding:7px 4px 6px;align-content:center}
+.lane:last-child{border-right:0;border-left:1px solid #aacad127}
+.lane.current{background:linear-gradient(#84dfef36,#25788d15);box-shadow:inset 0 -2px #85e7eebf;border-right-color:#bce2ea37}
+.lane[data-state=closed]{background:linear-gradient(#ef64763a,#ef64760a)}.lane[data-state=open]{background:linear-gradient(#85e8be2e,#85e8be0a)}
+.lane small{min-height:1.3em;color:var(--muted)}.lane.current small{color:var(--accent)}
+.lane[data-state=closed] small{color:#ff9ea9}.lane[data-state=open] small{color:#9dedca}
+.lane .sign{border-width:2.5px;box-shadow:0 2px 0 #101b2d,0 4px 8px #0c132766}
+.lane .sign.closed{border-color:#ffbdc2;background:#b63a4f}.lane .sign.pending{background:#14283c;color:#daf1fd;border-color:#9ccbe1;border-style:dashed;box-shadow:none}
+.lane .sign.open{background:#123d36;color:#b2f1d2;border-color:#7fe1b7}
+.lane .sign.neutral{border:0;color:#a1c1ca;box-shadow:none}
+.overview{width:clamp(188px,20cqw,340px);padding:10px;bottom:3.0cqh}
+#map{margin:5px 0;border-radius:10px;box-shadow:inset 0 0 0 1px #c7e9f54d}
+.overview .panel-heading strong{font-size:13px}
+.speed .telemetry{
+  position:static;margin-top:10px;padding:10px 2px 0;min-width:0;max-width:none;
+  border:0;border-top:1px solid #c5e9ef32;color:#ecf8fb;
+}
+.telemetry header{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:clamp(8px,.73cqw,11px);white-space:nowrap}
+.telemetry .source{color:#b3c8d3;font-size:.83em}.telemetry dl{display:grid;gap:6px;margin:7px 0 0}
+.telemetry .signal{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:5px;font-size:clamp(9px,.79cqw,13px)}
+.telemetry dt,.telemetry dd{margin:0}.telemetry dd{font:700 1.09em/1 Bahnschrift,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.telemetry [data-vehicle-field=throttlePct]{--pedal:#99e9cc}
+.pedal{height:3px;background:#8ac2d437;border-radius:2px;overflow:hidden}
+.pedal i{display:block;width:var(--position,0);height:100%;background:var(--pedal);border-radius:2px;transition:width .16s ease}
+.telemetry .gear{color:#aff2f2;background:#84dce627;padding:3px 6px;border-radius:4px;min-width:1.65em;text-align:center}
+dialog{width:min(430px,94vw)}dialog fieldset{border:1px solid var(--edge);border-radius:11px;margin:12px 0;padding:5px 11px 10px}dialog legend{font-size:12px;color:var(--muted)}dialog fieldset label{display:inline-flex;align-items:center;gap:5px;margin:5px 10px 0 0;font-size:12px;white-space:nowrap}dialog input{accent-color:var(--accent)}
+@container(max-width:840px){.speed{top:67px}.overview{width:165px}.tools{gap:4px}}
+@container(max-width:560px){.topbar .demo{display:none}.tools button,.tools select{height:34px;min-height:34px;font-size:11px}.tools #cameraToggle{font-size:12px;padding:0 8px}.camera-panel{top:50px}.overview{display:block;width:126px;bottom:57px}.replay{display:flex;flex-direction:row}.speed-meter{min-height:59px}.lane-panel{bottom:12px}}
+@container(max-height:470px){.speed .telemetry{margin-top:5px;padding:5px 0 0}.telemetry dl{gap:4px;margin-top:4px}.telemetry .source{display:none}.speed{width:105px}.speed .reading strong{font-size:32px}.speed .assist{font-size:8px}.overview{width:142px}}
+.embed .telemetry{display:none}.embed .speed{top:48px}.embed #alert{top:12px}
+@media(prefers-reduced-motion:reduce){.pedal i{transition:none}}
+
+
+.map-event{
+  --map-alert:#ffcb87;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin:5px 0 4px;padding:4px 7px;border-radius:6px;font-size:clamp(8px,.68cqw,11px);line-height:1.2;
+  color:var(--map-alert);background:color-mix(in srgb,var(--map-alert) 15%,transparent);
+}
+.map-event[data-tone=danger]{--map-alert:#ffadb8}
+.map-event[data-tone=water]{--map-alert:#a3def9}
+.map-event[data-tone=open]{--map-alert:#a4efd4}
+.map-event span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.map-event span::before{content:"";display:inline-block;width:5px;height:5px;margin-right:5px;border-radius:50%;background:currentColor;vertical-align:2px}
+.map-event b{white-space:nowrap;font-weight:650}
+
+.render-fps-row{display:flex;justify-content:space-between;align-items:center;margin-top:5px;padding:5px 9px;border:1px solid var(--edge);border-radius:7px;font-size:12px;background:var(--sub)}
+.render-fps{white-space:nowrap;font-variant-numeric:tabular-nums}
